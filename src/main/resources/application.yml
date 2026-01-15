@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: example-spring-boot-sftp
+
+sftp:
+  host: 127.0.0.1
+  port: 8022
+  username: nyata
+  private-key: C:/Users/nyata/.ssh/id_rsa
+  # passphrase:
+  # password: 
+  timeout: 10000
