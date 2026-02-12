@@ -10,3 +10,12 @@ sftp:
   # passphrase:
   # password: 
   timeout: 10000
+
+# FTPS Configuration
+ftps:
+  host: localhost
+  port: 21
+  username: user
+  password: password
+  timeout: 30000
+  passive-mode: true
