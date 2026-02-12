@@ -68,7 +68,7 @@ class FtpsUtilTest {
         Path localFile = tempDir.resolve("test.txt");
         Files.writeString(localFile, "test content");
         
-        assertThrows(Exception.class, 
+        assertThrows(FileTransferException.class, 
             () -> ftpsUtil.uploadFile(localFile.toString(), "/remote/test.txt"));
     }
 
@@ -77,28 +77,28 @@ class FtpsUtilTest {
         // 未接続状態でのダウンロード試行
         Path localFile = tempDir.resolve("test.txt");
         
-        assertThrows(Exception.class, 
+        assertThrows(FileTransferException.class, 
             () -> ftpsUtil.downloadFile("/remote/test.txt", localFile.toString()));
     }
 
     @Test
     void testListFiles_NotConnected() {
         // 未接続状態でのファイル一覧取得試行
-        assertThrows(Exception.class, 
+        assertThrows(FileTransferException.class, 
             () -> ftpsUtil.listFiles("/"));
     }
 
     @Test
     void testDeleteFile_NotConnected() {
         // 未接続状態でのファイル削除試行
-        assertThrows(Exception.class, 
+        assertThrows(FileTransferException.class, 
             () -> ftpsUtil.deleteFile("/remote/test.txt"));
     }
 
     @Test
     void testFileExists_NotConnected() {
         // 未接続状態でのファイル存在確認試行
-        assertThrows(Exception.class, 
+        assertThrows(FileTransferException.class, 
             () -> ftpsUtil.fileExists("/remote/test.txt"));
     }
 

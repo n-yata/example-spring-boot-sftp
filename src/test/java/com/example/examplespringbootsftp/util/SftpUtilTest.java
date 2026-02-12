@@ -225,13 +225,15 @@ class SftpUtilTest {
         Path remoteFile = tempServerDir.resolve("resource_test.txt");
         Files.writeString(remoteFile, "Test file for try-with-resources");
         
-        try (SftpUtil util = new SftpUtil(TEST_HOST, TEST_PORT, TEST_USERNAME, TEST_PASSWORD, 10000)) {
+        SftpUtil util = new SftpUtil(TEST_HOST, TEST_PORT, TEST_USERNAME, TEST_PASSWORD, 10000);
+        
+        try (util) {
             util.connect();
             assertTrue(util.fileExists("/resource_test.txt"));
         }
         
         // リソースが自動的にクローズされることを確認
-        assertFalse(sftpUtil.isConnected());
+        assertFalse(util.isConnected());
     }
 
     @Test

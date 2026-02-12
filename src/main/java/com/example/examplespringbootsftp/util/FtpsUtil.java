@@ -120,6 +120,10 @@ public class FtpsUtil implements AutoCloseable {
      * @throws FileTransferException アップロード失敗時
      */
     public void uploadFile(String localFilePath, String remoteFilePath) {
+        if (!isConnected()) {
+            throw new FileTransferException("FTPS接続が確立されていません");
+        }
+        
         try (FileInputStream fis = new FileInputStream(localFilePath)) {
             log.info("ファイルアップロード開始: {} -> {}", localFilePath, remoteFilePath);
             
@@ -143,6 +147,10 @@ public class FtpsUtil implements AutoCloseable {
      * @throws FileTransferException ダウンロード失敗時
      */
     public void downloadFile(String remoteFilePath, String localFilePath) {
+        if (!isConnected()) {
+            throw new FileTransferException("FTPS接続が確立されていません");
+        }
+        
         try (FileOutputStream fos = new FileOutputStream(localFilePath)) {
             log.info("ファイルダウンロード開始: {} -> {}", remoteFilePath, localFilePath);
             
@@ -166,6 +174,10 @@ public class FtpsUtil implements AutoCloseable {
      * @throws FileTransferException ファイル一覧取得失敗時
      */
     public List<String> listFiles(String remoteDirectory) {
+        if (!isConnected()) {
+            throw new FileTransferException("FTPS接続が確立されていません");
+        }
+        
         try {
             log.info("ファイル一覧取得: {}", remoteDirectory);
             
@@ -190,6 +202,10 @@ public class FtpsUtil implements AutoCloseable {
      * @throws FileTransferException ファイル削除失敗時
      */
     public void deleteFile(String remoteFilePath) {
+        if (!isConnected()) {
+            throw new FileTransferException("FTPS接続が確立されていません");
+        }
+        
         try {
             log.info("ファイル削除: {}", remoteFilePath);
             
@@ -213,6 +229,10 @@ public class FtpsUtil implements AutoCloseable {
      * @throws FileTransferException 確認失敗時
      */
     public boolean fileExists(String remoteFilePath) {
+        if (!isConnected()) {
+            throw new FileTransferException("FTPS接続が確立されていません");
+        }
+        
         try {
             log.debug("ファイル存在確認: {}", remoteFilePath);
             
